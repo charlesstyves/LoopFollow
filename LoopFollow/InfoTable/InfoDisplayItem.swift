@@ -78,6 +78,6 @@ struct InfoColoring: Codable, Equatable {
             if let urgent, value <= urgent { return .urgent }
             if let warning, value <= warning { return .warning }
         }
-        return .normal
+        return nil
     }
 }
