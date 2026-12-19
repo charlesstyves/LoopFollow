@@ -131,10 +131,10 @@ struct InfoTableView: View {
     private func rowView(_ row: Row, showsSeparator: Bool) -> some View {
         // Show a placeholder for any field that has no value yet,
         // so the row reads as "no data" rather than appearing empty.
-        var displayValue = value.isEmpty ? " " : value
+        var displayValue = row.value.isEmpty ? " " : row.value
 
-        if !value.isEmpty && name == "Override" {
-            displayValue = String(value.prefix(4))
+        if !row.value.isEmpty && row.name == "Override" {
+            displayValue = String(row.value.prefix(4))
         }
 
         return ViewThatFits(in: .horizontal) {
